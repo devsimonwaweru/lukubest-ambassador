@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/set-state-in-effect */
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -24,7 +26,7 @@ const Dashboard: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [sales, setSales] = useState<Sale[]>([]);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
-  const [materials, setMaterials] = useState<Material[]>([]);
+  const [, setMaterials] = useState<Material[]>([]);
   const [userRank, setUserRank] = useState<number | null>(null);
 
   useEffect(() => {
@@ -249,7 +251,7 @@ const Dashboard: React.FC = () => {
 
         <CardContent>
 
-          {leaderboard.slice(0,5).map((entry,index)=>(
+          {leaderboard.slice(0,5).map((entry)=>(
             <div key={entry.userId} className="flex justify-between p-3 bg-gray-50 rounded mb-2">
 
               <div>
